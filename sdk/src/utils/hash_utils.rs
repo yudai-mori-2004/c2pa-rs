@@ -26,7 +26,7 @@ use sha2::{Digest, Sha256, Sha384, Sha512};
 
 use crate::{crypto::base64::encode, utils::io_utils::stream_len, Error, Result};
 
-const MAX_HASH_BUF: usize = 256 * 1024 * 1024; // cap memory usage to 256MB
+const MAX_HASH_BUF: usize = 4 * 1024 * 1024; // 4 MiB — Title Protocol streaming verification (was 256 MiB upstream)
 
 #[derive(Clone, Serialize, Deserialize, Debug, PartialEq, Eq)]
 /// Defines a hash range to be used with `hash_stream_by_alg`
